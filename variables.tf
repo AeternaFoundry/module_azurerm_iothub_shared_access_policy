@@ -10,6 +10,11 @@ Optional:
     - registry_read
     - registry_write
     - service_connect
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -20,6 +25,12 @@ EOT
     registry_read       = optional(bool)
     registry_write      = optional(bool)
     service_connect     = optional(bool)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([

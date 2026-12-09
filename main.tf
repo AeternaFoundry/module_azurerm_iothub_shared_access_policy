@@ -8,5 +8,15 @@ resource "azurerm_iothub_shared_access_policy" "iothub_shared_access_policies" {
   registry_read       = each.value.registry_read
   registry_write      = each.value.registry_write
   service_connect     = each.value.service_connect
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
